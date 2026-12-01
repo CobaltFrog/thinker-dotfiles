@@ -38,7 +38,7 @@
 }
 
 window#waybar {
-    background-color: @background-normal;
+    background-color: transparent;
     border-bottom: 0;
     color: @foreground-normal;
 }
@@ -46,7 +46,7 @@ window#waybar {
 tooltip {
     background-color: @background-normal;
     border-radius: 0;
-    border: 2px solid @foreground-normal;
+    border: none;
 }
 tooltip label {
     color: @foreground-normal;
@@ -57,7 +57,7 @@ tooltip label {
 .modules-right,
 .modules-left {
     margin: 0px 0px;
-    background-color: @background-normal;
+    background-color: transparent;
     border: none
 }
 

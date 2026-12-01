@@ -8,27 +8,18 @@ Thinker.set_mic(false)
 hl.on("monitor.added", function (m)
     Thinker.display.rebuild()
     Thinker.workspace.rebuild()
-    hl.notification.create({
-        text = "Display " .. m.name .. " added.\nWorkspaces 1 - " .. Thinker.workspace.count .. " rebuilded.",
-        timeout = 3000,
-        color = Thinker.color.accent_normal,
-        font_size = 18
-    })
+    Thinker.notif.inf("Display " .. m.name .. " added.\nWorkspaces 1 - " .. Thinker.workspace.count .. " rebuilded.")
 end)
 
 hl.on("monitor.removed", function (m)
     Thinker.display.rebuild()
     Thinker.workspace.rebuild()
-    hl.notification.create({
-        text = "Display " .. m.name .. " removed.\nWorkspaces 1 - " .. Thinker.workspace.count .. " rebuilded.",
-        timeout = 3000,
-        color = Thinker.color.accent_normal,
-        font_size = 18
-    })
+    Thinker.notif.inf("Display " .. m.name .. " removed.\nWorkspaces 1 - " .. Thinker.workspace.count .. " rebuilded.")
 end)
 
 Thinker.display.rebuild()
 Thinker.workspace.rebuild();
+
 
 -- env variables
 require("config.environment")
@@ -56,8 +47,12 @@ hl.config({
 require("config.input")
 require("config.devices")
 
+-- wallpapers
+require("config.wallpaper")
+
 -- binds
 require("config.binds")
+
 
 -- window and workspace rules
 require("config.windowrule")

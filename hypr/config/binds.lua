@@ -197,21 +197,22 @@ hl.define_submap("PLAYER", function()
     hl.bind("catchall", function() end)
     hl.bind("ESCAPE", hl.dsp.submap("reset"), { locked = true })
 end)
---
+
 -- wallpaper control
--- hl.bind(mod .. "+" .. "B", hl.dsp.submap("BACKGROUND"))
--- hl.define_submap("BACKGROUND", function()
---     hl.bind("H", hl.dsp.exec_cmd(Thinker.wallpaper.script .. " -wdirprev " .. Thinker.wallpaper.dir))
---     hl.bind("J", hl.dsp.exec_cmd(Thinker.wallpaper.script .. " -wnext " .. Thinker.wallpaper.dir))
---     hl.bind("K", hl.dsp.exec_cmd(Thinker.wallpaper.script .. " -wprev " .. Thinker.wallpaper.dir))
---     hl.bind("L", hl.dsp.exec_cmd(Thinker.wallpaper.script .. " -wdirnext " .. Thinker.wallpaper.dir))
---
---     hl.bind("R", hl.dsp.exec_cmd(Thinker.wallpaper.script .. " -wrandom " .. Thinker.wallpaper.dir))
---     hl.bind("G", hl.dsp.exec_cmd(Thinker.wallpaper.script .. " -wload"))
---
---     hl.bind("catchall", function() end)
---     hl.bind("ESCAPE", hl.dsp.submap("reset"), { locked = true })
--- end)
+hl.bind(mod .. "+" .. "B", hl.dsp.submap("BACKGROUND"))
+hl.define_submap("BACKGROUND", function()
+    hl.bind("H", function() Thinker.wallpaper.wdirnext(Thinker.wallpaper.dir) end)
+    hl.bind("J", function() Thinker.wallpaper.wnext() end)
+    hl.bind("K", function() Thinker.wallpaper.wprev() end)
+    hl.bind("L", function() Thinker.wallpaper.wdirprev(Thinker.wallpaper.dir) end)
+    hl.bind("R", function() Thinker.wallpaper.random(Thinker.wallpaper.dir) end)
+    hl.bind("G", function() Thinker.wallpaper.wload() end)
+    hl.bind("S", function() Thinker.wallpaper.sync(Thinker.wallpaper.dir) end)
+    hl.bind("D", function() Thinker.wallpaper.default() end)
+
+    hl.bind("catchall", function() end)
+    hl.bind("ESCAPE", hl.dsp.submap("reset"), { locked = true })
+end)
 --  _  _________   ______   ___    _    ____  ____  
 -- | |/ / ____\ \ / / __ ) / _ \  / \  |  _ \|  _ \ 
 -- | ' /|  _|  \ V /|  _ \| | | |/ _ \ | |_) | | | |

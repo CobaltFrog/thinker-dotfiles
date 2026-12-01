@@ -5,6 +5,36 @@ local ZOOM_TOGGLE_FACTOR = 2
 local LAYOUTS = { "dwindle", "master", "scrolling", "monocle"}
 local POSITIONS = { "auto-left", "auto-down", "auto-up", "auto-right" }
 
+---@param msg string
+function Thinker.notif.err(msg)
+    hl.notification.create({
+        text = msg,
+        timeout = Thinker.notif.timeout_sec * 1000,
+        color = Thinker.color.error_color,
+        font_size = Thinker.notif.font_size
+    })
+end
+
+---@param msg string
+function Thinker.notif.wrn(msg)
+    hl.notification.create({
+        text = msg,
+        timeout = Thinker.notif.timeout_sec * 1000,
+        color = Thinker.color.warning_color,
+        font_size = Thinker.notif.font_size
+    })
+end
+
+---@param msg string
+function Thinker.notif.inf(msg)
+    hl.notification.create({
+        text = msg,
+        timeout = Thinker.notif.timeout_sec * 1000,
+        color = Thinker.color.accent_normal,
+        font_size = Thinker.notif.font_size
+    })
+end
+
 ---@param inc integer
 function Thinker.workspace.rotate_layout(inc)
     local idx = (Thinker.workspace.current_layout_index -1  + inc) % #LAYOUTS + 1
